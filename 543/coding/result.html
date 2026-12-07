@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MindPal – Result</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="top-nav">
+        <!--span>Help</span>
+        <span>English</span>
+        <span style="font-size: 24px;">☰</span-->
+    </div>
+
+    <div class="card">
+        <h2>Your Stress Level</h2>
+
+        <div class="overall-result">
+            <p id="overallStress"></p>
+        </div>
+        
+        <div id="relaxation" class="advice-section">
+            <p class="advice-title">⚠️ Relaxation Advice</p>
+            <p>Try breathing exercises (take a deep breath and release slowly) or take a short break.</p>
+            <p><strong>4-7-8 Breathing:</strong> Inhale for 4 seconds, hold for 7, and exhale slowly for 8.</p>
+            <p><strong>Physical Reset:</strong> Stand up and do 5 minutes of stretching to release muscle tension.</p>
+        </div>
+
+        <div id="time" class="advice-section">
+            <p class="advice-title">⚠️ Time Management Advice</p>
+            <p>Create a study schedule and prioritize tasks by closest deadline.</p>
+            <p><strong>The Pomodoro Technique:</strong> Study for 25 minutes, then take a strict 5-minute break. Repeat.</p>
+            <p><strong>Checklist Chunking:</strong> Break big assignments into tiny steps.</p>
+        </div>
+
+        <div id="focus" class="advice-section">
+            <p class="advice-title">⚠️ Focus & Mind Assist</p>
+            <p>Practice positive self-talk and try meditation to stabilize your mood.</p>
+            <p><strong>Brain Dump:</strong> Write down everything worrying you on a piece of paper to clear your mind.</p>
+            <p><strong>Reach Out:</strong> Talk to a friend or family member or social connection reduces stress hormones.</p>
+        </div>
+
+        <br>
+        <button class= "option" onclick="restart()">Analyze again</button>
+    </div>
+
+    <script>
+        //RETRIEVe INPUTS
+        const q1 = Number(localStorage.getItem("q1")) || 0; 
+        const q2 = Number(localStorage.getItem("q2")) || 0; 
+        const q3 = Number(localStorage.getItem("q3")) || 0; 
+        const q4 = Number(localStorage.getItem("q4")) || 0; 
+        const q5 = Number(localStorage.getItem("q5")) || 0; 
+        const q6 = Number(localStorage.getItem("q6")) || 0; 
+        const q7 = Number(localStorage.getItem("q7")) || 0; 
+        const q8 = Number(localStorage.getItem("q8")) || 0;
+        const q9 = Number(localStorage.getItem("q9")) || 0;
+        const q10 = Number(localStorage.getItem("q10")) || 0;
+
+        //CALCULATE SCORES
+        let timeScore = q5 + q6 + q7;
+        let focusScore = q8 + q9 + q10;
+        let relaxScore = q1 + q2 + q3 + q4;
+
+        let total = q1 + q2 + q3 + q4 + q5 + q6 + q7 + q8 + q9 + q10;
+
+
+        //OVERALL STRESS
+        const stressText = document.getElementById("overallStress");
+
+        if (total >= 160) {
+            stressText.innerHTML = "HIGH STRESS LEVEL<br><span style='font-size: 15px; color: black; font-weight: normal;'>Please stop and take a break. Your mental health comes first.</span>";
+            stressText.className = "stress-high";
+        } else if (total >= 80) {
+            stressText.innerHTML = "MODERATE STRESS LEVEL<br><span style='font-size: 15px; color: black; font-weight: normal;'>You are doing okay, but be careful of burnout. Take small breaks.</span>";
+            stressText.className = "stress-mod";
+        } else {
+            stressText.innerHTML = "LOW STRESS LEVEL (Healthy)<br><span style='font-size: 15px; color: black; font-weight: normal;'>Great job! You are maintaining a healthy balance. Keep it up!</span>";
+            stressText.className = "stress-low";
+        }
+
+
+        //ADVICE
+        if (relaxScore >= 50) { 
+            document.getElementById("relaxation").style.display = "block";
+        }
+
+        if (timeScore >= 40) {
+            document.getElementById("time").style.display = "block";
+        }
+
+        if (focusScore >= 40) {
+            document.getElementById("focus").style.display = "block";
+        }
+
+        function restart() {
+            localStorage.clear();
+            window.location.href = "homepage.html";
+        }
+    </script>
+</body>
+</html>

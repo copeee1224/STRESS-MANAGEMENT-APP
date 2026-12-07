@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MindPal – Question 10</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="top-nav">
+        <!--span>Help</span>
+        <span>English</span>
+        <span style="font-size: 24px;">☰</span-->
+    </div>
+    <div class="card">
+        <!-- Progress dotted line -->
+            <div class="progress">
+                <span class="dot "></span>
+                <span class="dot "></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot "></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot "></span>
+                <span class="dot"></span>
+                <span class="dot active"></span>
+            </div>
+        <h3>Question 10</h3>
+        <h3>Do you have a friend or family member you can talk to about your problems?</h3>
+
+        <button class="option" data-value="5" onclick="selectAnswer(this)">Yes</button><br><br>
+        <button class="option" data-value="30" onclick="selectAnswer(this)">No</button><br><br>
+        <!--<button class="option" data-value="30" onclick="selectAnswer(this)">I have done almost no physical activity or exercise</button>-->
+
+        <div class="nav-buttons">
+        
+        <button class="prev" onclick="goBack()">Previous</button>
+        <button  class="next" onclick="goNext()">Next</button>
+        
+        </div>
+    </div>
+
+     
+
+    <script>
+        /*function saveAnswer(value) {
+            localStorage.setItem("q8", value);
+            window.location.href = "analyzing.html";
+        }*/
+       const questionKey = "q10";
+        let selectedValue = null;
+
+        // Restore saved answer
+        window.onload = () => {
+        const saved = localStorage.getItem(questionKey);
+        if (saved) {
+            selectedValue = saved;
+            document.querySelectorAll(".option").forEach(btn => {
+            if (btn.dataset.value === saved) {
+                btn.classList.add("active");
+            }
+            });
+        }
+        };
+
+        function selectAnswer(button) {
+        document.querySelectorAll(".option").forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        selectedValue = button.dataset.value;
+        localStorage.setItem(questionKey, selectedValue);
+        }
+
+        function goNext() {
+        // fallback: read from localStorage
+        const saved = localStorage.getItem(questionKey);
+        if (!saved) {
+            alert("Please select an answer");
+            return;
+        }
+        window.location.href = "analyzing.html";
+        }
+
+        function goBack() {
+        window.location.href = "q9.html";
+        }
+    </script>
+</body>
+</html>

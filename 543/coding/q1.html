@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MindPal – Question 1</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="top-nav">
+        <!--span>Help</span>
+        <span>English</span>
+        <span style="font-size: 24px;">☰</span-->
+    </div>
+    <div class="card">
+       <!-- Progress dotted line -->
+            <div class="progress">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        <h3>Question 1</h3>
+        <h3>How many hours of sleep did you get last night?</h3>
+
+        <!--<button class="option" onclick="saveAnswer(30)">Yes</button><br><br>
+        <button class="option" onclick="saveAnswer(15)">Sometimes</button><br><br>
+        <button class="option" onclick="saveAnswer(5)">No (I can manage)</button>-->
+        <button class="option" data-value="30" onclick="selectAnswer(this)">0-4 Hours</button>
+        <button class="option" data-value="15" onclick="selectAnswer(this)">5-8 Hours</button>
+        <!--<button class="option" data-value="5" onclick="selectAnswer(this)">No (I can manage)</button>-->
+
+        <div class="nav-buttons">
+        
+        <button class="prev" onclick="goBack()">Previous</button>
+        <button  class="next" onclick="goNext()">Next</button>
+        
+    </div>
+
+    </div>
+    <!--<div class="nav-buttons">
+        
+        <button class="prev" onclick="goBack()">Previous</button>
+        <button  class="next" onclick="goNext()">Next</button>
+        
+    </div>-->
+
+    <script>
+        /*function saveAnswer(value) {
+            localStorage.setItem("q1", value);
+            window.location.href = "q2.html";
+        }*/
+       const questionKey = "q1";
+let selectedValue = null;
+
+// Restore saved answer
+window.onload = () => {
+  const saved = localStorage.getItem(questionKey);
+  if (saved) {
+    selectedValue = saved;
+    document.querySelectorAll(".option").forEach(btn => {
+      if (btn.dataset.value === saved) {
+        btn.classList.add("active");
+      }
+    });
+  }
+};
+
+function selectAnswer(button) {
+  document.querySelectorAll(".option").forEach(btn =>
+    btn.classList.remove("active")
+  );
+
+  button.classList.add("active");
+  selectedValue = button.dataset.value;
+  localStorage.setItem(questionKey, selectedValue);
+}
+
+function goNext() {
+  // fallback: read from localStorage
+  const saved = localStorage.getItem(questionKey);
+  if (!saved) {
+    alert("Please select an answer");
+    return;
+  }
+  window.location.href = "q2.html";
+}
+
+function goBack() {
+  window.location.href = "homepage.html";
+}
+    </script>
+</body>
+</html>

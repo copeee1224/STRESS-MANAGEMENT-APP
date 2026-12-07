@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MindPal – Analyzing</title>
+    <link rel="stylesheet" href="home.css">
+    <style>
+        .spinner {
+            border: 8px solid #f3f3f3; 
+            border-top: 8px solid #82004a; 
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px auto; 
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <span>Help</span>
+        <span>English</span>
+        <span style="font-size: 24px;">☰</span>
+    </div>
+
+    <div class="card">
+        <div class="spinner"></div>
+        
+        <h2>Analyzing your answers...</h2>
+        <p>Please wait while MindPal calculates your score.</p>
+    </div>
+
+    <script>
+        // 3. The Logic: Wait 3 seconds, then go to Result
+        setTimeout(function() {
+            window.location.href = "result.html";
+        }, 2000);
+    </script>
+
+</body>
+</html>
